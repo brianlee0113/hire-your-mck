@@ -1,13 +1,11 @@
 # hire-your-mck
 
-**Brief it like a partner. Get the deck in minutes.**
+**Your AI consulting teammate, built by an ex-McKinsey consultant.**
 
 A Claude Skill that turns your research, or just the decision you need to make, into a
 McKinsey-style deck: a storyline that holds together, an action title on every slide,
 editable PowerPoint charts, and a source for every number. It researches the data slide by slide
 and hands you two files: the deck, and a separate Excel workbook that tracks every source, one sheet per slide.
-
-*Built by an ex-McKinsey consultant.*
 
 ![From a short brief to a storyline to a finished deck with its source workbook](docs/readme/demo.gif)
 
