@@ -98,6 +98,16 @@ The rules behind this are written down and checked, not left to taste. The one t
 
 ---
 
+## Same analysis, easier to read
+
+Give the skill a finished deck and it can rebuild it in this format ([compile mode](#four-modes)). Below, the same
+slide from one of our benchmark cases: on the left, the deck Claude made on its own; on the right, the skill compiling
+that deck. The numbers and the conclusion are the same; the right one shows them as a chart and one big number.
+
+![The same slide made by Claude on its own and by the skill compiling that deck](docs/readme/compare.png)
+
+---
+
 ## Every number has a receipt
 
 ![The 5.9% on the slide traced to its row in the source workbook](docs/readme/receipt.png)
@@ -118,36 +128,6 @@ basis and a plausible low–high range, next to a tornado chart of the result at
 Calculations sheet too, so the "what if" is as traceable as the number itself.
 
 When a number cannot be found, the skill does not guess. It asks you: a recommended value with its basis, an upload, or a wider search. Only as a last resort does the slide keep a "?" and an `ILLUSTRATIVE — DATA NEEDED` sticker.
-
----
-
-## Checked before you see it
-
-Every deck is a JSON storyline spec that a checker tests before anything is rendered. It fails the deck on things a reviewer would send back:
-
-- a title number that is not on the slide, or a highlight the title does not name
-- a sidebar that repeats what the chart already shows
-- a calculated number whose formula does not recompute
-- an estimate shown without its basis
-- a calculation slide that is one step of arithmetic (A ÷ B = C) instead of showing how the number is built
-- a title over 25 words, a count word ("four moves") that does not match the slide
-
-This is the checker on the first draft of the example deck, and on the final one:
-
-```text
-$ python scripts/check.py cobalt-ledger.json          # first draft
-[FAIL] A-03    slide 3    title has 27 words (max 25)
-[FAIL] A-03    slide 4    title has 28 words (max 25)
-[WARN] D5      slide 2    number '100' in text has no data point; add one (or remove the number)
-8 content slides (0 ghost) · 49 data points · 10 sources · 2 fail · 5 warn
-
-$ python scripts/check.py cobalt-ledger.json          # final
-[PASS] schema             valid
-8 content slides (0 ghost) · 49 data points · 10 sources · 0 fail · 0 warn
-```
-
-The renderer then measures every text box with the real fonts and flags anything that would overflow, or that would
-only fit by shrinking body text below 12 pt, so nothing spills off the slide and nothing turns too small to read.
 
 ---
 
@@ -184,6 +164,36 @@ chart its takeaway is about with numbered marks that match the sidebar.
 The layout rules stay the same; only the colors and fonts change. The design is our own: no firm's template, colors or fonts.
 
 ![The same slide in seven themes](docs/readme/themes.png)
+
+---
+
+## Checked before you see it
+
+Every deck is a JSON storyline spec that a checker tests before anything is rendered. It fails the deck on things a reviewer would send back:
+
+- a title number that is not on the slide, or a highlight the title does not name
+- a sidebar that repeats what the chart already shows
+- a calculated number whose formula does not recompute
+- an estimate shown without its basis
+- a calculation slide that is one step of arithmetic (A ÷ B = C) instead of showing how the number is built
+- a title over 25 words, a count word ("four moves") that does not match the slide
+
+This is the checker on the first draft of the example deck, and on the final one:
+
+```text
+$ python scripts/check.py cobalt-ledger.json          # first draft
+[FAIL] A-03    slide 3    title has 27 words (max 25)
+[FAIL] A-03    slide 4    title has 28 words (max 25)
+[WARN] D5      slide 2    number '100' in text has no data point; add one (or remove the number)
+8 content slides (0 ghost) · 49 data points · 10 sources · 2 fail · 5 warn
+
+$ python scripts/check.py cobalt-ledger.json          # final
+[PASS] schema             valid
+8 content slides (0 ghost) · 49 data points · 10 sources · 0 fail · 0 warn
+```
+
+The renderer then measures every text box with the real fonts and flags anything that would overflow, or that would
+only fit by shrinking body text below 12 pt, so nothing spills off the slide and nothing turns too small to read.
 
 ---
 

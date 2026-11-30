@@ -266,6 +266,30 @@ def modes():
     c.save(OUT / "modes.png", optimize=True)
 
 
+def compare():
+    """Same slide, same analysis: Claude's own deck vs the skill compiling it (holdout case c9, slide 10).
+
+    Input: benchmark/eval/holdout-slides/img (benchmark/scripts/make_slide_review.py render).
+    """
+    import json
+    rev = ROOT / "benchmark" / "eval" / "holdout-slides"
+    ids = {v["run_id"]: k for k, v in json.loads((rev / "key.json").read_text()).items()}
+    src = lambda run: Image.open(rev / "img" / ids[run] / "s10.jpg").convert("RGB")
+    W, gap = 2400, 60
+    tw = (W - 80 - gap) // 2
+    a, b = thumb(src("holdout-c9-B-r1"), tw), thumb(src("holdout-c9-H2a-r1"), tw)
+    H = 150 + a.height + 50
+    c = Image.new("RGB", (W, H), BG)
+    d = ImageDraw.Draw(c)
+    d.text((40, 30), "Claude on its own", font=SANS_B(28), fill=NAVY)
+    d.text((40, 70), "Opus 5.5 with a six-line consulting prompt", font=SANS(22), fill=MUTED)
+    d.text((40 + tw + gap, 30), "hire-your-mck, compiling that same deck", font=SANS_B(28), fill=NAVY)
+    d.text((40 + tw + gap, 70), "Same analysis and numbers, rebuilt to read at a glance", font=SANS(22), fill=MUTED)
+    framed(c, a, (40, 130))
+    framed(c, b, (40 + tw + gap, 130))
+    c.save(OUT / "compare.png", optimize=True)
+
+
 if __name__ == "__main__":
-    for f in (hero, storyline, receipt, themes, gallery, modes):
+    for f in (hero, storyline, receipt, themes, gallery, modes, compare):
         f(); print("ok", f.__name__)
