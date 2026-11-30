@@ -29,9 +29,10 @@ Then brief it. In Claude Code, start with `/hire-your-mck`:
 /hire-your-mck Create a deck: our CEO has to decide whether to launch an AI package for our small-business customers. Build it from public data.
 ```
 
-More examples, one for each [mode](#four-modes):
+More examples, one for each [mode](#five-ways-to-use-it):
 
 ```text
+/hire-your-mck Compile analysis.md into a deck for the board: keep its numbers and conclusions.
 /hire-your-mck Create a deck from the files in ./research on why our churn doubled this year, for the board.
 /hire-your-mck Create a deep deck, 30–40 slides: should we enter mid-market AP automation by Q3 2027? Work it through as a problem from public data.
 /hire-your-mck Create a ghost deck: should we enter the Texas home-care market? Storyline only, no data yet.
@@ -98,7 +99,7 @@ The rules behind this are written down and checked, not left to taste. The one t
 
 ## Same analysis, easier to read
 
-Give the skill a finished deck and it can rebuild it in this format ([compile mode](#four-modes)). Below, the same
+Give the skill a finished deck and it can rebuild it in this format ([compile mode](#five-ways-to-use-it)). Below, the same
 slide from one of our benchmark cases: on the left, the deck Claude made on its own; on the right, the skill compiling
 that deck. The numbers and the conclusion are the same; the right one shows them as a chart and one big number.
 
@@ -129,10 +130,11 @@ When a number cannot be found, the skill does not guess. It asks you: a recommen
 
 ---
 
-## Four modes
+## Five ways to use it
 
 | Mode | You give it | You get |
 |---|---|---|
+| **Compile / Restyle** | A finished analysis: a memo, a draft deck, or a deck Claude already made | The same numbers and conclusions as a deck in this format, every number sourced, anything it cannot trace flagged |
 | **Full deck** | Research, files, or "search the web" | Every slide filled, every number sourced |
 | **Deep deck** (30–60 slides) | A decision to work through, plus research or "search the web" | The seven-step problem-solving process: problem statement, issue tree you approve, a section per branch with its own lead slide, an appendix, every number sourced and re-checked against its page |
 | **Storyline only** (ghost deck) | The decision and a few lines of context | The real exhibit on each slide with "?" values, the takeaway each slide must prove, and the data to find |
