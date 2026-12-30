@@ -220,6 +220,18 @@ Edit the sources in `skill/`, `renderer/`, `tools/spec/` and `templates/`, never
 
 ---
 
+## Also on Halfdesk
+
+https://github.com/user-attachments/assets/65cec358-e2ce-4b7c-81d6-389b6645eade
+
+Prefer a window over the chat? [Halfdesk](https://halfdesk.io/suites/hire-your-mck?ref=repo-hire-your-mck) makes Hire your McK, a free third-party desktop app
+based on `hire-your-mck` 1.5.0. Say what has to be decided, edit the titles on the storyline, click a number to see where it comes
+from, and get the PowerPoint deck with its source workbook.
+
+[![Add to Halfdesk](https://halfdesk.io/add-to-halfdesk.svg)](https://halfdesk.io/add/hire-your-mck)
+
+---
+
 ## Where the rules come from
 
 - **The author's own rules** from years as a McKinsey consultant. They win when rules conflict.
